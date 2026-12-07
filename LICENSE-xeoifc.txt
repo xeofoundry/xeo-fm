@@ -1,0 +1,38 @@
+This licence applies to the xeoIFC WebAssembly library in app/pkg/: the WebAssembly module (viewer_wasm_bg.wasm), its
+JavaScript bindings (viewer_wasm.js) and TypeScript declarations (*.d.ts) made with wasm-bindgen, and its package.json.
+xeo-fm, the application in this repository, has its own licence (LICENSE).
+
+xeoIFC Testing License
+
+Copyright (c) 2026 XeoFoundry SA, https://xeofoundry.com/
+
+Redistribution and use in binary form, without modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions must be used solely for the purpose of testing and evaluation of the software.
+
+2. Redistributions must reproduce the above copyright notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the xeoIFC nor the names of its contributors may be used to endorse or promote products derived
+   from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Additional permission for xeo-fm
+
+As an exception to condition 1, XeoFoundry SA permits the use of the library in binary form, without modification and
+free of charge, for any purpose including production use, as part of:
+
+  a) xeo-fm as XeoFoundry SA publishes it, at https://xeofoundry.github.io/xeo-fm/, and
+  b) unmodified copies of this repository that anyone runs, hosts or embeds (for example in an iframe of a portal).
+     Serving the files from another address or folder is not a modification.
+
+Conditions 2 and 3 apply. Using the library in other software, or in a modified xeo-fm, beyond testing and evaluation
+needs a licence from XeoFoundry SA: contact@xeofoundry.com.

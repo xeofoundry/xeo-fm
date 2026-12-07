@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xeo-fm für CAFM-Connect – Vorschlag an den CAFM RING</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/xeo-fm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/xeo-fm.svg" alt="" width="28" height="28">xeo-fm</a>
+      <nav>
+        <a class="button" href="app/">App öffnen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <h1>xeo-fm für CAFM-Connect</h1>
+    <p class="meta">Ein Vorschlag der XeoFoundry SA an den CAFM RING e.V. · Dezember 2026</p>
+
+    <div class="summary">
+      <strong>Kurz gesagt</strong>
+      <ul>
+        <li>xeo-fm ist ein kostenloser Viewer im Browser, der IFC- und CAFM-Connect-Dateien öffnet, die Räume mit ihren Nutzungsarten nach DIN&nbsp;277 und Flächen zeigt und CAFM-Connect&nbsp;3.0 schreibt. Ohne Installation, ohne Upload.</li>
+        <li>Wir schlagen vor, dass der CAFM RING xeo-fm als frei nutzbaren Viewer für CAFM-Connect empfiehlt und mit uns zur gemeinsamen Grundlage seiner Mitglieder für BIM-Anwendungen im Facility Management ausbaut: Prüfregeln für CAFM-Connect-Dateien, Einbettung in die Portale der Mitglieder, weitere Inhalte nach Bedarf.</li>
+        <li>Für Nutzer bleibt xeo-fm kostenlos. XeoFoundry betreibt und pflegt es.</li>
+      </ul>
+    </div>
+
+    <h2>1. Warum</h2>
+    <p>CAFM-Connect bringt Raum- und Anlagendaten aus der Planung ins CAFM-System. Bevor eine Datei importiert wird, wollen Auftraggeber, Planer und Betreiber sehen, was sie enthält: welche Räume, welche Flächen, welche Nutzungsarten – und was fehlt. Ein Werkzeug, das jeder Beteiligte ohne Installation und ohne Lizenz im Browser öffnen kann, macht diese Prüfung zur Routine. Nutzen alle Beteiligten dasselbe neutrale Werkzeug, sprechen Planer und CAFM-Anbieter über dieselbe Sicht auf die Datei.</p>
+
+    <h2>2. Was xeo-fm heute kann</h2>
+    <img class="shot" src="assets/img/app-berlin-de.jpg" width="1800" height="1075" alt="xeo-fm mit dem CAFM-Connect-Beispiel Berlin: 682 Räume, Flächenbilanz nach DIN 277">
+    <p class="caption">Das CAFM-Connect-Beispiel „Street 1, 10589 Berlin“ aus dem GitHub-Repository CAFM-Connect: 682 Räume auf 9 Geschossen, alle mit Nutzungsart aus der Datei.</p>
+    <ul>
+      <li><strong>Öffnen:</strong> IFC2x3, IFC4, IFC4.3 (.ifc, .ifczip) und CAFM-Connect / ifcXML (.ifcxml), auch den Dokumentcontainer (.ifczip).</li>
+      <li><strong>Räume in 3D</strong>, eingefärbt nach Nutzungsgruppe NUF&nbsp;1–7, TF&nbsp;8, VF&nbsp;9; Räume ohne Nutzungsart fallen auf.</li>
+      <li><strong>Raumbuch</strong> mit Geschoss, Nummer, Bezeichnung, Nutzungsart, Netto-Raumfläche und Höhe; filtern, sortieren, CSV.</li>
+      <li><strong>Nutzungsarten nach DIN&nbsp;277</strong> aus der Klassifikation oder den Merkmalen des Modells, sonst als markierter Vorschlag aus dem Raumnamen; von Hand änderbar, auch für alle gleichnamigen Räume.</li>
+      <li><strong>Flächenbilanz</strong> nach Nutzungsgruppen; fehlende Flächen werden am Raumkörper gemessen und markiert.</li>
+      <li><strong>Export CAFM-Connect&nbsp;3.0</strong> (ifcXML) mit Liegenschaft, Gebäuden, Geschossen, Räumen, Raumkörpern, Mengen und dem Katalog der Nutzungsarten.</li>
+    </ul>
+    <p>Zum Ausprobieren mit Ihren eigenen Beispieldateien, direkt aus Ihrem GitHub-Repository:</p>
+    <table class="data">
+      <thead><tr><th>Datei</th><th class="num">Räume</th><th class="num">Geschosse</th><th class="num">NRF m²</th></tr></thead>
+      <tbody>
+        <tr><td><a href="app/?lang=de&amp;load=https%3A%2F%2Fraw.githubusercontent.com%2FCAFM-Connect%2FCAFM-Connect%2Fmaster%2FSamples%2FStreet%25201%252C%252010589%2520Berlin.ifcxml">Street 1, 10589 Berlin.ifcxml</a></td><td class="num">682</td><td class="num">9</td><td class="num">17.116,54</td></tr>
+        <tr><td><a href="app/?lang=de&amp;load=https%3A%2F%2Fraw.githubusercontent.com%2FCAFM-Connect%2FCAFM-Connect%2Fmaster%2FSamples%2FDocumentContainer%2FIfcContainerWithDocsSample.ifczip">IfcContainerWithDocsSample.ifczip</a></td><td class="num">682</td><td class="num">9</td><td class="num">17.116,54</td></tr>
+        <tr><td><a href="app/?lang=de&amp;load=https%3A%2F%2Fraw.githubusercontent.com%2FCAFM-Connect%2FCAFM-Connect%2Fmaster%2FSamples%2FReference%2FReference%2520file%2520CAFM-Connect.ifcxml">Reference file CAFM-Connect.ifcxml</a></td><td class="num">4</td><td class="num">2</td><td class="num">–</td></tr>
+        <tr><td><a href="app/?lang=de&amp;load=https%3A%2F%2Fraw.githubusercontent.com%2FThatOpen%2Fengine_web-ifc%2Fmain%2Ftests%2Fifcfiles%2Fpublic%2FAC20-FZK-Haus.ifc">AC20-FZK-Haus.ifc</a> (Architektenmodell, KIT)</td><td class="num">7</td><td class="num">2</td><td class="num">173,34</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Die Referenzdatei enthält keine Geometrie und keine Flächen; xeo-fm zeigt dann nur das Raumbuch.</p>
+
+    <h2>3. Unser Vorschlag</h2>
+    <h3>a) Empfehlung als Viewer für CAFM-Connect</h3>
+    <p>Der CAFM RING verweist in seinen Unterlagen zu CAFM-Connect auf xeo-fm als frei nutzbaren Viewer. Auftraggeber und Planer prüfen damit ihre Dateien vor der Übergabe, CAFM-Anbieter verweisen ihre Kunden darauf. Wir halten xeo-fm aktuell mit den Versionen und Katalogen von CAFM-Connect.</p>
+
+    <h3>b) Gemeinsame Prüfregeln</h3>
+    <p>Gemeinsam beschreiben wir, was eine gute CAFM-Connect-Datei enthält: Pflichtangaben, Kataloge, Nutzungsarten, Flächen. Die Regeln werden maschinenlesbar, etwa als IDS (Information Delivery Specification von buildingSMART), und xeo-fm prüft Dateien danach – jede Abweichung am Raum sichtbar. Ob der CAFM RING darauf ein eigenes Prüfzeichen stützt, entscheidet allein er.</p>
+
+    <h3>c) Grundlage für die Mitglieder</h3>
+    <p>Mitglieder binden xeo-fm in ihre Portale ein (iframe mit Dateiadresse und Sprache) oder entwickeln den Quelltext der App weiter (MIT-Lizenz). Wer die zugrunde liegende xeoIFC-Bibliothek in eigenen Produkten nutzt, erhält dafür eine Lizenz von XeoFoundry. So lesen alle Systeme dieselben Dateien auf dieselbe Weise.</p>
+
+    <h3>d) Ausbau nach Bedarf der Mitglieder</h3>
+    <p>Mögliche nächste Inhalte: Anlagen und technische Ausrüstung (Kostengruppen nach DIN&nbsp;276), Dokumente im CAFM-Connect-Container, Prüfberichte als PDF, IFC&nbsp;4.3 für Infrastruktur. Die Reihenfolge legen wir mit den Mitgliedern fest.</p>
+
+    <h2>4. Was XeoFoundry beiträgt</h2>
+    <ul>
+      <li>Betrieb und Pflege von xeo-fm, kostenlos für alle Nutzer.</li>
+      <li>Anpassung an neue Versionen und Kataloge von CAFM-Connect.</li>
+      <li>Umsetzung der gemeinsamen Prüfregeln.</li>
+      <li>Ein Ansprechpartner für den CAFM RING und seine Mitglieder.</li>
+    </ul>
+
+    <h2>5. Was wir uns vom CAFM RING wünschen</h2>
+    <ul>
+      <li>Rückmeldung zu xeo-fm und zum Export – am liebsten mit den Werkzeugen, mit denen Sie CAFM-Connect-Dateien selbst prüfen.</li>
+      <li>Beispieldateien von Mitgliedern (gern anonymisiert) für Tests.</li>
+      <li>Mitarbeit an den Prüfregeln und einen Ansprechpartner.</li>
+      <li>Bei Gefallen: einen Hinweis auf xeo-fm in den Unterlagen zu CAFM-Connect.</li>
+    </ul>
+
+    <h2>6. Nächste Schritte</h2>
+    <ol class="steps">
+      <li>Vorstellung von 30 Minuten online, mit Ihren Dateien.</li>
+      <li>Abgleich von Export, Katalogen und Prüfregeln mit Ihren Fachleuten.</li>
+      <li>Pilot mit zwei oder drei Mitgliedern.</li>
+      <li>Entscheidung über Empfehlung und weiteren Ausbau.</li>
+    </ol>
+
+    <h2>Kontakt</h2>
+    <p>XeoFoundry SA · <a href="mailto:contact@xeofoundry.com?subject=xeo-fm%20und%20CAFM-Connect">contact@xeofoundry.com</a> · <a href="https://xeofoundry.com/">xeofoundry.com</a></p>
+
+    <p class="note small">xeo-fm ist ein Angebot der XeoFoundry SA. Es ist kein Produkt des CAFM RING e.V. und von ihm weder geprüft noch zertifiziert. CAFM-Connect ist ein Standard des CAFM RING e.V.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 XeoFoundry SA</span>
+      <a href="https://xeofoundry.com/imprint">Impressum</a>
+      <a href="https://xeofoundry.com/privacy">Datenschutz</a>
+      <a href="./">xeo-fm</a>
+    </div>
+  </footer>
+</body>
+</html>

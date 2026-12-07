@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xeo-fm – Raumbuch und CAFM-Connect aus BIM-Modellen</title>
+  <meta name="description" content="xeo-fm öffnet IFC- und CAFM-Connect-Dateien im Browser, zeigt die Räume in 3D, ordnet sie nach DIN 277 zu und schreibt CAFM-Connect 3.0. Kostenlos, ohne Installation, ohne Upload.">
+  <link rel="icon" href="assets/xeo-fm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/xeo-fm.svg" alt="" width="28" height="28">xeo-fm</a>
+      <nav>
+        <a class="hide-small" href="#funktionen"><span data-lang="de">Funktionen</span><span data-lang="en">Features</span></a>
+        <a class="hide-small" href="#plattform"><span data-lang="de">Für Softwarehäuser</span><span data-lang="en">For software vendors</span></a>
+        <a class="hide-small" href="#lizenz"><span data-lang="de">Lizenz</span><span data-lang="en">Licence</span></a>
+        <button class="lang" type="button" data-toggle-lang><span data-lang="de">English</span><span data-lang="en">Deutsch</span></button>
+        <a class="button" href="app/"><span data-lang="de">App öffnen</span><span data-lang="en">Open the app</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <h1 data-lang="de">Raumbuch und CAFM-Connect aus BIM-Modellen – im Browser</h1>
+      <h1 data-lang="en">Room book and CAFM-Connect from BIM models – in the browser</h1>
+      <p class="lead" data-lang="de">xeo-fm öffnet IFC- und CAFM-Connect-Dateien, zeigt die Räume in 3D, ordnet sie den Nutzungsarten nach DIN&nbsp;277 zu, bilanziert die Flächen und schreibt CAFM-Connect&nbsp;3.0 für den Import ins CAFM-System. Kostenlos, ohne Installation, ohne Upload.</p>
+      <p class="lead" data-lang="en">xeo-fm opens IFC and CAFM-Connect files, shows the rooms in 3D, assigns them the DIN&nbsp;277 use types, sums up the areas and writes CAFM-Connect&nbsp;3.0 for the import into a CAFM system. Free, nothing to install, nothing uploaded.</p>
+      <div class="actions">
+        <a class="button" href="app/"><span data-lang="de">App öffnen</span><span data-lang="en">Open the app</span></a>
+        <a class="button ghost" href="app/?load=https%3A%2F%2Fxeofoundry.github.io%2FxeoIFC%2FDuplex.ifc"><span data-lang="de">Beispiel ansehen: Duplex</span><span data-lang="en">View a sample: Duplex</span></a>
+        <a class="button ghost" href="app/?load=https%3A%2F%2Fraw.githubusercontent.com%2FCAFM-Connect%2FCAFM-Connect%2Fmaster%2FSamples%2FStreet%25201%252C%252010589%2520Berlin.ifcxml"><span data-lang="de">CAFM-Connect-Beispiel (682 Räume)</span><span data-lang="en">CAFM-Connect sample (682 rooms)</span></a>
+      </div>
+      <img class="shot" data-lang="de" src="assets/img/app-duplex-de.jpg" width="1800" height="1075" alt="xeo-fm mit dem Duplex-Modell: Räume nach DIN-277-Nutzungsgruppe eingefärbt, Flächenbilanz und Raumbuch">
+      <img class="shot" data-lang="en" src="assets/img/app-duplex-en.jpg" width="1800" height="1075" alt="xeo-fm with the Duplex model: rooms coloured by DIN 277 use group, area summary and room book">
+      <p class="caption" data-lang="de">Bildschirmfoto der App mit dem öffentlichen Duplex-Modell (IFC2x3).</p>
+      <p class="caption" data-lang="en">Screenshot of the app with the public Duplex model (IFC2x3).</p>
+    </div>
+  </div>
+
+  <section id="funktionen">
+    <div class="wrap">
+      <h2 data-lang="de">Was xeo-fm kann</h2>
+      <h2 data-lang="en">What xeo-fm does</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-lang="de">Räume in 3D</h3><h3 data-lang="en">Rooms in 3D</h3>
+          <p data-lang="de">Räume eingefärbt nach Nutzungsgruppe (NUF&nbsp;1–7, TF&nbsp;8, VF&nbsp;9), Räume ohne Nutzungsart in Magenta. Gebäude transparent, sichtbar oder aus; einzelne Geschosse.</p>
+          <p data-lang="en">Rooms coloured by use group (NUF&nbsp;1–7, TF&nbsp;8, VF&nbsp;9), rooms without a use type in magenta. Building transparent, visible or hidden; one storey at a time.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">Raumbuch</h3><h3 data-lang="en">Room book</h3>
+          <p data-lang="de">Geschoss, Raumnummer, Bezeichnung, Nutzungsart, Netto-Raumfläche und Höhe jedes Raums: filtern, sortieren, als CSV speichern. Klick auf eine Zeile zeigt den Raum.</p>
+          <p data-lang="en">Storey, number, name, use type, net floor area and height of every room: filter, sort, save as CSV. A click on a row shows the room.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">Nutzungsarten nach DIN&nbsp;277</h3><h3 data-lang="en">DIN&nbsp;277 use types</h3>
+          <p data-lang="de">Aus der Klassifikation oder den Merkmalen des Modells, sonst als Vorschlag aus dem Raumnamen. Jede Zuordnung zeigt ihre Quelle und lässt sich von Hand setzen, auch für alle gleichnamigen Räume.</p>
+          <p data-lang="en">From the model's classification or properties, else suggested from the room name. Each assignment shows where it came from and can be set by hand, also for all rooms of the same name.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">Flächenbilanz</h3><h3 data-lang="en">Area summary</h3>
+          <p data-lang="de">Flächen je Nutzungsgruppe, Nutzungsfläche und Netto-Raumfläche. Fehlt die Fläche im Modell, misst xeo-fm sie am Raumkörper und markiert sie. Prüfhinweise nennen, was fehlt.</p>
+          <p data-lang="en">Areas per use group, usable area and net room area. Where the model has no area, xeo-fm measures the room body and marks it. Check notes say what is missing.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">CAFM-Connect&nbsp;3.0</h3><h3 data-lang="en">CAFM-Connect&nbsp;3.0</h3>
+          <p data-lang="de">Export als ifcXML mit Liegenschaft, Gebäuden, Geschossen, Räumen, Raumkörpern, Mengen und Nutzungsarten – mit den Zuordnungen, die Sie gesetzt haben.</p>
+          <p data-lang="en">Export as ifcXML with site, buildings, storeys, rooms, room bodies, quantities and use types – with the assignments you set.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="de">Daten bleiben lokal</h3><h3 data-lang="en">Data stays local</h3>
+          <p data-lang="de">xeo-fm rechnet als WebAssembly in Ihrem Browser. Die Datei wird nicht hochgeladen; kein Konto, keine Installation.</p>
+          <p data-lang="en">xeo-fm computes as WebAssembly in your browser. The file is not uploaded; no account, nothing to install.</p>
+        </div>
+      </div>
+      <p class="small" data-lang="de">Dateien: IFC2x3, IFC4 und IFC4.3 (.ifc, .ifczip), CAFM-Connect und ifcXML (.ifcxml). 3D braucht WebGPU (Chrome oder Edge ab Version&nbsp;113); Raumbuch und Export gehen auch ohne.</p>
+      <p class="small" data-lang="en">Files: IFC2x3, IFC4 and IFC4.3 (.ifc, .ifczip), CAFM-Connect and ifcXML (.ifcxml). 3D needs WebGPU (Chrome or Edge 113 or newer); the room book and the export work without.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap two">
+      <div>
+        <h2 data-lang="de">Erprobt mit öffentlichen Dateien</h2>
+        <h2 data-lang="en">Tried on public files</h2>
+        <table class="data">
+          <thead>
+            <tr><th data-lang="de">Datei</th><th data-lang="en">File</th><th class="num" data-lang="de">Räume</th><th class="num" data-lang="en">Rooms</th><th class="num" data-lang="de">Geschosse</th><th class="num" data-lang="en">Storeys</th><th class="num" data-lang="de">NRF m²</th><th class="num" data-lang="en">Net m²</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="app/?load=https%3A%2F%2Fraw.githubusercontent.com%2FThatOpen%2Fengine_web-ifc%2Fmain%2Ftests%2Fifcfiles%2Fpublic%2FAC20-FZK-Haus.ifc">FZK-Haus</a> (IFC4)</td><td class="num">7</td><td class="num">2</td><td class="num">173,34</td></tr>
+            <tr><td><a href="app/?load=https%3A%2F%2Fxeofoundry.github.io%2FxeoIFC%2FDuplex.ifc">Duplex</a> (IFC2x3)</td><td class="num">21</td><td class="num">4</td><td class="num">375,75</td></tr>
+            <tr><td><a href="app/?load=https%3A%2F%2Fraw.githubusercontent.com%2FCAFM-Connect%2FCAFM-Connect%2Fmaster%2FSamples%2FStreet%25201%252C%252010589%2520Berlin.ifcxml"><span data-lang="de">CAFM-Connect-Beispiel Berlin</span><span data-lang="en">CAFM-Connect sample Berlin</span></a> (ifcXML)</td><td class="num">682</td><td class="num">9</td><td class="num">17.116,54</td></tr>
+            <tr><td><a href="app/?load=https%3A%2F%2Fraw.githubusercontent.com%2FCAFM-Connect%2FCAFM-Connect%2Fmaster%2FSamples%2FReference%2FReference%2520file%2520CAFM-Connect.ifcxml"><span data-lang="de">CAFM-Connect-Referenzdatei</span><span data-lang="en">CAFM-Connect reference file</span></a> (ifcXML)</td><td class="num">4</td><td class="num">2</td><td class="num">–</td></tr>
+          </tbody>
+        </table>
+        <p class="small" data-lang="de">Die Links öffnen die Dateien direkt von ihren Herausgebern auf GitHub.</p>
+        <p class="small" data-lang="en">The links open the files straight from their publishers on GitHub.</p>
+      </div>
+      <div>
+        <img class="shot" src="assets/img/app-room-de.jpg" width="1800" height="1075" alt="Raum gewählt: Nutzungsart nach DIN 277 mit Quelle, Eigenschaften des Raums">
+        <p class="caption" data-lang="de">Ein Raum mit Nutzungsart, ihrer Quelle und den Eigenschaften aus dem Modell.</p>
+        <p class="caption" data-lang="en">A room with its use type, where it came from, and its properties from the model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plattform">
+    <div class="wrap">
+      <h2 data-lang="de">Für CAFM-Anbieter und Softwarehäuser</h2>
+      <h2 data-lang="en">For CAFM vendors and software houses</h2>
+      <div class="two">
+        <div>
+          <h3 data-lang="de">Einbetten</h3><h3 data-lang="en">Embed</h3>
+          <p data-lang="de">xeo-fm läuft in einem iframe Ihres Portals. Die Adresse sagt, welche Datei es öffnet und in welcher Sprache; der Server der Datei muss CORS erlauben.</p>
+          <p data-lang="en">xeo-fm runs in an iframe of your portal. The address says which file it opens and in which language; the file's server has to allow CORS.</p>
+<pre><code>&lt;iframe src="https://xeofoundry.github.io/xeo-fm/app/?load=<em>URL</em>&amp;lang=de&amp;embed=1"
+        width="100%" height="700"&gt;&lt;/iframe&gt;</code></pre>
+          <h3 data-lang="de">Weiterentwickeln</h3><h3 data-lang="en">Build on it</h3>
+          <p data-lang="de">Der Quelltext der App (HTML, JavaScript, CSS, ohne Build-Schritt) steht unter der MIT-Lizenz: <a href="https://github.com/xeofoundry/xeo-fm">github.com/xeofoundry/xeo-fm</a>.</p>
+          <p data-lang="en">The app's source (HTML, JavaScript, CSS, no build step) is under the MIT licence: <a href="https://github.com/xeofoundry/xeo-fm">github.com/xeofoundry/xeo-fm</a>.</p>
+        </div>
+        <div>
+          <h3 data-lang="de">Die Bibliothek darunter</h3><h3 data-lang="en">The library underneath</h3>
+          <p data-lang="de">xeo-fm baut auf der xeoIFC-WebAssembly-Bibliothek von XeoFoundry: sie liest IFC und ifcXML, zeichnet mit WebGPU und bietet eine Dokument-API zum Abfragen, Ändern und Exportieren. Dieselbe Bibliothek trägt <a href="https://xeofoundry.github.io/xeoIFC/">xeoIFC Web</a>.</p>
+          <p data-lang="en">xeo-fm is built on XeoFoundry's xeoIFC WebAssembly library: it reads IFC and ifcXML, draws with WebGPU and has a document API for queries, edits and exports. The same library runs <a href="https://xeofoundry.github.io/xeoIFC/">xeoIFC Web</a>.</p>
+          <p data-lang="de">Wer die Bibliothek in eigenen Produkten einsetzen will, erhält eine Lizenz von XeoFoundry: <a href="mailto:contact@xeofoundry.com?subject=xeo-fm">contact@xeofoundry.com</a>.</p>
+          <p data-lang="en">To use the library in your own products, get a licence from XeoFoundry: <a href="mailto:contact@xeofoundry.com?subject=xeo-fm">contact@xeofoundry.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lizenz" class="alt">
+    <div class="wrap">
+      <h2 data-lang="de">Lizenz und Hinweise</h2>
+      <h2 data-lang="en">Licence and notes</h2>
+      <ul data-lang="de">
+        <li>Die App xeo-fm ist kostenlos, auch für den produktiven Einsatz. Ihr Quelltext steht unter der <a href="https://github.com/xeofoundry/xeo-fm/blob/main/LICENSE">MIT-Lizenz</a>.</li>
+        <li>Die xeoIFC-Bibliothek in <code>app/pkg/</code> darf in xeo-fm frei genutzt werden; unveränderte Kopien dürfen Sie selbst betreiben (<a href="https://github.com/xeofoundry/xeo-fm/blob/main/LICENSE-xeoifc.txt">LICENSE-xeoifc.txt</a>). Eigene Produkte auf der Bibliothek brauchen eine Lizenz.</li>
+        <li>Fremdsoftware in der Bibliothek: <a href="THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>.</li>
+        <li>xeo-fm ist ein Angebot der XeoFoundry SA. Es ist kein Produkt des CAFM RING e.V. und von ihm weder geprüft noch zertifiziert. CAFM-Connect ist ein Standard des CAFM RING e.V., DIN&nbsp;277 eine Norm des DIN.</li>
+        <li>Nutzungsarten und Flächen bitte prüfen: Vorschläge aus Raumnamen und gemessene Flächen sind markiert, ersetzen aber keine Flächenberechnung nach Norm.</li>
+        <li>Die Seite liegt bei GitHub Pages; GitHub verarbeitet beim Abruf technische Daten wie die IP-Adresse. xeo-fm setzt keine Cookies und sendet keine Modelldaten; es merkt sich nur die gewählte Sprache im Browser.</li>
+      </ul>
+      <ul data-lang="en">
+        <li>The xeo-fm app is free, also for production use. Its source is under the <a href="https://github.com/xeofoundry/xeo-fm/blob/main/LICENSE">MIT licence</a>.</li>
+        <li>The xeoIFC library in <code>app/pkg/</code> may be used freely in xeo-fm; you may run unmodified copies yourself (<a href="https://github.com/xeofoundry/xeo-fm/blob/main/LICENSE-xeoifc.txt">LICENSE-xeoifc.txt</a>). Products of your own on the library need a licence.</li>
+        <li>Third-party software in the library: <a href="THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>.</li>
+        <li>xeo-fm is offered by XeoFoundry SA. It is not a product of CAFM RING e.V. and is neither checked nor certified by it. CAFM-Connect is a standard of CAFM RING e.V., DIN&nbsp;277 a standard of DIN.</li>
+        <li>Please check use types and areas: suggestions from room names and measured areas are marked, but they do not replace an area calculation to the standard.</li>
+        <li>The site is hosted on GitHub Pages; GitHub processes technical data such as the IP address when it is fetched. xeo-fm sets no cookies and sends no model data; it only remembers the chosen language in the browser.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 XeoFoundry SA</span>
+      <a href="https://xeofoundry.com/imprint"><span data-lang="de">Impressum</span><span data-lang="en">Imprint</span></a>
+      <a href="https://xeofoundry.com/privacy"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
+      <a href="https://github.com/xeofoundry/xeo-fm">GitHub</a>
+      <a href="mailto:contact@xeofoundry.com?subject=xeo-fm">contact@xeofoundry.com</a>
+    </div>
+  </footer>
+</body>
+</html>

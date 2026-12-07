@@ -1,0 +1,14 @@
+{
+  "name": "xeo-fm",
+  "private": true,
+  "description": "Room book, DIN 277 areas and CAFM-Connect from BIM models, in the browser",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p .",
+    "update-library": "node scripts/update-library.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

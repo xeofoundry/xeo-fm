@@ -1,0 +1,17 @@
+{
+  "name": "viewer-wasm",
+  "type": "module",
+  "description": "xeoIFC WebAssembly library: engine functions for a Web Worker and the WebGPU Viewer",
+  "version": "1.1.0",
+  "license": "LicenseRef-xeoIFC-Testing-License",
+  "files": [
+    "viewer_wasm_bg.wasm",
+    "viewer_wasm.js",
+    "viewer_wasm.d.ts"
+  ],
+  "main": "viewer_wasm.js",
+  "types": "viewer_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

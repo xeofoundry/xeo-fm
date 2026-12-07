@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xeo-fm – Raumbuch aus BIM-Modellen</title>
+  <meta name="description" content="Räume, Flächen nach DIN 277 und CAFM-Connect-Export aus IFC- und CAFM-Connect-Dateien, im Browser.">
+  <link rel="icon" href="../assets/xeo-fm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" id="home" href="#" title="Start"><img src="../assets/xeo-fm.svg" alt="" width="24" height="24">xeo-fm</a>
+    <span id="file-name"></span>
+    <span class="spacer"></span>
+    <button id="open" data-i18n="open">Öffnen</button>
+    <button id="export-cafm" class="primary needs-rooms" data-i18n="exportCafm" data-i18n-title="exportCafmTitle">CAFM-Connect exportieren</button>
+    <button id="export-csv" class="needs-rooms" data-i18n="exportCsv">Raumbuch (CSV)</button>
+    <button id="lang" data-i18n="language">English</button>
+    <a class="about" href="../" data-i18n="about">Info</a>
+  </header>
+
+  <main>
+    <section id="view">
+      <canvas id="canvas"></canvas>
+      <div class="tools">
+        <button id="fit" data-i18n="fit">Einpassen</button>
+        <label><span data-i18n="building">Gebäude</span>
+          <select id="building-mode">
+            <option value="ghost" data-i18n="building.ghost">transparent</option>
+            <option value="show" data-i18n="building.show">sichtbar</option>
+            <option value="hide" data-i18n="building.hide">aus</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" id="hint-geometry" data-i18n="noGeometry"></p>
+      <p class="note" id="hint-room-bodies" data-i18n="noRoomBodies"></p>
+      <p class="note" id="no-3d"></p>
+      <p class="view-hint" data-i18n="viewHint"></p>
+
+      <aside id="panel">
+        <header>
+          <span id="panel-kind"></span>
+          <button id="panel-close" data-i18n-title="close" aria-label="close">×</button>
+        </header>
+        <h2 id="panel-title"></h2>
+        <p id="panel-facts"></p>
+        <div class="room-only">
+          <label for="panel-type" data-i18n="useType">Nutzungsart nach DIN 277</label>
+          <select id="panel-type"></select>
+          <p id="panel-route" class="route"></p>
+          <div class="actions">
+            <button id="panel-same"></button>
+            <button id="panel-reset" data-i18n="resetType">Wie im Modell</button>
+          </div>
+        </div>
+        <details open>
+          <summary data-i18n="properties">Eigenschaften</summary>
+          <div id="panel-props"></div>
+        </details>
+      </aside>
+    </section>
+
+    <section id="book">
+      <div id="summary">
+        <h3 data-i18n="summaryTitle">Flächenbilanz nach DIN 277</h3>
+        <table>
+          <thead><tr><th data-i18n-title="groupFilterHint"></th><th class="num" data-i18n="rooms">Räume</th><th class="num">m²</th></tr></thead>
+          <tbody id="summary-rows"></tbody>
+        </table>
+        <p id="checks"></p>
+      </div>
+      <div class="filters">
+        <input id="filter-text" type="search" data-i18n-placeholder="filter">
+        <select id="filter-storey"></select>
+        <select id="filter-show">
+          <option value="all" data-i18n="show.all"></option>
+          <option value="none" data-i18n="show.none"></option>
+          <option value="name" data-i18n="show.name"></option>
+          <option value="hand" data-i18n="show.hand"></option>
+        </select>
+        <span id="shown"></span>
+      </div>
+      <div class="rooms">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="storey" data-i18n="col.storey"></th>
+              <th data-sort="room" data-i18n="col.room"></th>
+              <th data-sort="longName" data-i18n="col.longName"></th>
+              <th data-sort="use" data-i18n="col.use"></th>
+              <th data-sort="area" class="num" data-i18n="col.area"></th>
+              <th data-sort="height" class="num" data-i18n="col.height"></th>
+            </tr>
+          </thead>
+          <tbody id="rooms"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar"><div id="progress" hidden></div><span id="status"></span></footer>
+
+  <section id="start">
+    <div class="start-card">
+      <h1><img src="../assets/xeo-fm.svg" alt="" width="40" height="40">xeo-fm</h1>
+      <p class="lead" data-i18n="startTitle">Räume aus BIM-Modellen für das Facility Management</p>
+      <p data-i18n="startText"></p>
+      <div class="drop">
+        <button id="choose" class="primary big" data-i18n="choose">Datei wählen</button>
+        <span data-i18n="dropHint">oder hierher ziehen</span>
+      </div>
+      <h3 data-i18n="samplesTitle">Beispiele</h3>
+      <ul id="samples"></ul>
+      <p class="small" data-i18n="samplesNote"></p>
+    </div>
+  </section>
+
+  <input id="file" type="file" accept=".ifc,.ifcxml,.ifczip,.xml" hidden>
+</body>
+</html>
