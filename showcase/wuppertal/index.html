@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xeo-fm Showcase – Geschäftshaus Wuppertal aus offenen Daten</title>
+  <meta name="description" content="Ein detailliertes, georeferenziertes IFC-Modell eines typischen Geschäftshauses mit Läden, Büros und Tiefgarage in Wuppertal, erzeugt aus offenen Geodaten NRW mit der xeoIFC-Dokument-API.">
+  <link rel="icon" href="../../assets/xeo-fm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="../../assets/site.js"></script>
+  <style>
+    .doc h1 { margin-top: 36px; }
+    blockquote.prompt { margin: 0 0 16px; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; font-size: 17px; }
+    figure { margin: 0 0 18px; }
+    figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+    .pics .wide { grid-column: 1 / -1; }
+    #viewer { display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 360px; border: 1px solid var(--line); border-radius: 8px; }
+    .under-viewer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 8px 0 18px; font-size: 14px; color: var(--muted); }
+    table.data th[scope="row"] { color: var(--ink); width: 28%; vertical-align: top; }
+    @media (max-width: 860px) { .pics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/xeo-fm.svg" alt="" width="28" height="28">xeo-fm</a>
+      <nav>
+        <a class="hide-small" href="#quellen"><span data-lang="de">Quellen</span><span data-lang="en">Sources</span></a>
+        <a class="hide-small" href="#modell"><span data-lang="de">Modell</span><span data-lang="en">Model</span></a>
+        <a class="hide-small" href="#gemacht"><span data-lang="de">Wie es gemacht ist</span><span data-lang="en">How it is made</span></a>
+        <button class="lang" type="button" data-toggle-lang><span data-lang="de">English</span><span data-lang="en">Deutsch</span></button>
+        <a class="button" href="../../app/?load=../showcase/wuppertal/wuppertal.ifc"><span data-lang="de">In der App öffnen</span><span data-lang="en">Open in the app</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap doc">
+    <h1 data-lang="de">Ein Geschäftshaus in Wuppertal – aus offenen Daten</h1>
+    <h1 data-lang="en">A commercial building in Wuppertal – from open data</h1>
+
+    <p data-lang="de">Ein detailliertes, georeferenziertes IFC-Modell eines typischen innerstädtischen Geschäftshauses: Läden im Erdgeschoss, Büros in drei Obergeschossen, eine Tiefgarage mit Autoaufzug. Lage, Grundriss, Höhe, Dach und Umgebung stammen aus den offenen Geobasisdaten des Landes Nordrhein-Westfalen; alles, was keine öffentliche Quelle zeigt, ist so angenommen, wie es bei einem Haus dieser Art üblich ist. Erzeugt hat das Modell Claude Code (Modell Opus 5.5) mit dem Kommandozeilenwerkzeug <code>xeoifc</code> – auf diese Aufgabe hin:</p>
+    <p data-lang="en">A detailed, georeferenced IFC model of a typical inner-city commercial building: shops on the ground floor, offices on three upper floors, an underground car park with a car lift. Location, footprint, height, roof and surroundings come from the open base geodata of North Rhine-Westphalia; whatever no public source shows is assumed the way it is usual for a building of this kind. The model was made by Claude Code (model Opus 5.5) with the <code>xeoifc</code> command-line tool, for this task (in German):</p>
+
+    <blockquote class="prompt">Erstelle ein Beispiel mit einem IFC Modell eines typischen Gebäudes wie „Verband für die Digitalisierung im Immobilienbetrieb, CAFM RING e. V. Friedrich-Ebert-Straße 55 42103 Wuppertal“ mit Läden, Büros, Tiefgarage etc. Es soll ein sehr detailliertes IFC Modell werden, georeferenziert, aus allen öffentlich verfügbaren Quellen wie google streetview, maps, Kataster, etc.</blockquote>
+    <p class="small" data-lang="en">"Create an example with an IFC model of a typical building like … Friedrich-Ebert-Straße 55, 42103 Wuppertal, with shops, offices, underground car park etc. It shall be a very detailed IFC model, georeferenced, from all publicly available sources such as Google Street View, maps, cadastre, etc."</p>
+
+    <p class="note" data-lang="de">Ein Beispiel, kein Aufmaß: Die Hülle folgt den amtlichen Daten, das Innere ist erfunden. Mieter, Raumnummern und Ausstattung haben nichts mit den tatsächlichen Nutzern des Hauses zu tun. Bilder von Google (Street View, Maps) sind nicht abgezeichnet; ihre Nutzungsbedingungen erlauben das nicht. Was sie zeigen, ist nur als grobe Plausibilitätsprüfung eingeflossen.</p>
+    <p class="note" data-lang="en">An example, not a survey: the envelope follows the official data, the inside is made up. Tenants, room numbers and fittings have nothing to do with the actual users of the building. Google imagery (Street View, Maps) was not traced; its terms do not allow that. What it shows only served as a rough plausibility check.</p>
+
+    <h2 id="quellen" data-lang="de">1. Die Quellen</h2>
+    <h2 data-lang="en">1. The sources</h2>
+
+    <div class="two">
+      <figure>
+        <img src="img/quelle-alkis.png" width="1000" height="1000" alt="ALKIS-Liegenschaftskarte um Friedrich-Ebert-Straße 55 mit Gebäuden, Flurstücken und Hausnummern">
+        <figcaption data-lang="de">Liegenschaftskataster (ALKIS): Gebäude Nr. 55 mit der Durchfahrt zum Hof, die Flurstücke und die Nachbarn.</figcaption>
+        <figcaption data-lang="en">Cadastre (ALKIS): building No. 55 with the passage to the yard, the parcels and the neighbours.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/quelle-dop.jpg" width="1200" height="1200" alt="Digitales Orthophoto NRW des Gebäudes mit Lichthof, Glasdach, Treppenhauskopf und Oberlichtern">
+        <figcaption data-lang="de">Digitales Orthophoto (DOP): eingemessen sind Lichthof, Glasdach, Treppenhauskopf, Oberlichter, Abluft, Vordach und Bäume.</figcaption>
+        <figcaption data-lang="en">Digital orthophoto (DOP): the light court, glass roof, stair head, roof lights, exhaust, canopy and trees are measured on it.</figcaption>
+      </figure>
+    </div>
+
+    <table class="data">
+      <thead>
+        <tr><th data-lang="de">Daten</th><th data-lang="en">Data</th><th data-lang="de">Dienst</th><th data-lang="en">Service</th><th data-lang="de">Im Modell</th><th data-lang="en">In the model</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ALKIS NRW</td><td>WFS <code>wfs_nw_alkis_vereinfacht</code></td>
+          <td><span data-lang="de">Grundriss 30,15 × 20,30 m mit Anbau, Durchfahrt, Flurstücke 6 und 85 (Gemarkung Elberfeld, Flur 342), Straßenflächen</span><span data-lang="en">footprint 30.15 × 20.30 m with the annex, passage, parcels 6 and 85 (Gemarkung Elberfeld, Flur 342), street areas</span></td></tr>
+        <tr><td>LoD2 NRW</td><td><span data-lang="de">CityGML-Kacheln (2 × 1 km²)</span><span data-lang="en">CityGML tiles (2 × 1 km²)</span></td>
+          <td><span data-lang="de">Traufhöhe 16,2 m, Flachdach; 95 Nachbargebäude mit Wänden und Dächern</span><span data-lang="en">eaves height 16.2 m, flat roof; 95 neighbouring buildings with walls and roofs</span></td></tr>
+        <tr><td>DGM1 NRW</td><td>WCS <code>wcs_nw_dgm</code></td>
+          <td><span data-lang="de">Gelände im 2-m-Raster, 140 × 144 m um das Haus</span><span data-lang="en">terrain on a 2 m grid, 140 × 144 m around the building</span></td></tr>
+        <tr><td>DOP NRW</td><td>WMS <code>wms_nw_dop</code></td>
+          <td><span data-lang="de">Dachaufbauten, Lichthof, Vordach und Bäume, von Auge eingemessen</span><span data-lang="en">roof structures, light court, canopy and trees, measured by eye</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small" data-lang="de">Alle vier: Geobasisdaten NRW unter der <a href="https://www.govdata.de/dl-de/zero-2-0">Datenlizenz Deutschland – Zero – 2.0</a>. <code>prepare-data.py</code> lädt ALKIS, LoD2 und DGM1 und rechnet sie in das Koordinatensystem des Modells um.</p>
+    <p class="small" data-lang="en">All four: NRW base geodata under the <a href="https://www.govdata.de/dl-de/zero-2-0">Data licence Germany – Zero – 2.0</a>. <code>prepare-data.py</code> fetches ALKIS, LoD2 and DGM1 and converts them into the model's coordinate system.</p>
+
+    <h3 data-lang="de">Was gemessen und was angenommen ist</h3>
+    <h3 data-lang="en">What is measured and what is assumed</h3>
+    <div class="two">
+      <div>
+        <p data-lang="de"><strong>Aus den Daten:</strong> Lage und Ausrichtung, Grundriss und Anbau, Durchfahrt, Flurstücksgrenzen, Gebäude- und Attikahöhe, Flachdach, Lichthof mit Glasdach im 3.&nbsp;OG, Treppenhaus- und Aufzugskopf, Oberlichter, Abluft der Bäckerei, Vordach, Straßenbäume, Gelände, Straßen und die Nachbarbebauung.</p>
+        <p data-lang="en"><strong>From the data:</strong> position and orientation, footprint and annex, passage, parcel boundaries, building and parapet height, flat roof, light court with glass roof on the 3rd floor, stair and lift head, roof lights, bakery exhaust, canopy, street trees, terrain, streets and the neighbouring buildings.</p>
+      </div>
+      <div>
+        <p data-lang="de"><strong>Typisch angenommen:</strong> vier Geschosse über Erdgeschoss aus Höhe und Fassadenbändern, die Tiefgarage mit Autoaufzug, Stützenraster und Kerne, Raumaufteilung, Nutzungen, Mieter, Möbel, Sanitär, Heizung, Elektro, Brandschutz.</p>
+        <p data-lang="en"><strong>Assumed as typical:</strong> four storeys above ground from the height and the facade bands, the car park with a car lift, column grid and cores, room layout, uses, tenants, furniture, sanitary, heating, electrical and fire equipment.</p>
+      </div>
+    </div>
+
+    <h2 id="modell" data-lang="de">2. Das Modell</h2>
+    <h2 data-lang="en">2. The model</h2>
+
+    <p data-lang="de">Das ist xeo-fm mit der erzeugten <code>wuppertal.ifc</code>: Räume nach DIN-277-Nutzungsgruppe eingefärbt, Flächenbilanz, Raumbuch. Ziehen dreht, die rechte Taste verschiebt, das Rad zoomt; ein Klick auf einen Raum oder ein Bauteil zeigt seine Eigenschaften. Oben lässt sich ein einzelnes Geschoss wählen.</p>
+    <p data-lang="en">This is xeo-fm with the generated <code>wuppertal.ifc</code>: rooms coloured by DIN 277 use group, area summary, room book. Drag to orbit, right button to pan, wheel to zoom; a click on a room or an element shows its properties. A single storey can be chosen at the top.</p>
+
+    <iframe id="viewer" src="../../app/?load=../showcase/wuppertal/wuppertal.ifc&amp;embed=1" title="xeo-fm mit dem Geschäftshaus Wuppertal" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+    <div class="under-viewer">
+      <span data-lang="de">Das 3D braucht WebGPU (Chrome oder Edge ab Version 113).</span>
+      <span data-lang="en">The 3D needs WebGPU (Chrome or Edge 113 or newer).</span>
+      <a href="../../app/?load=../showcase/wuppertal/wuppertal.ifc"><span data-lang="de">In der ganzen App öffnen</span><span data-lang="en">Open in the full app</span></a>
+    </div>
+
+    <table class="data">
+      <tbody>
+        <tr><th scope="row" data-lang="de">Datei</th><th scope="row" data-lang="en">File</th>
+          <td><span data-lang="de">IFC4, 2,4 MB, 36.571 Entitäten; geprüft (Schema, Referenzen, räumliche Struktur, GUIDs) ohne Befund</span><span data-lang="en">IFC4, 2.4 MB, 36,571 entities; validated (schema, references, spatial structure, GUIDs) without findings</span></td></tr>
+        <tr><th scope="row" data-lang="de">Georeferenz</th><th scope="row" data-lang="en">Georeference</th>
+          <td><span data-lang="de"><code>IfcMapConversion</code> nach EPSG:25832 (ETRS89 / UTM 32N), Ursprung E 369 980,10 / N 5 679 829,90, ±0,00 = 142,05 m NHN (DHHN2016); Adresse, Flurstücke und Gemarkung am Grundstück</span><span data-lang="en"><code>IfcMapConversion</code> to EPSG:25832 (ETRS89 / UTM 32N), origin E 369,980.10 / N 5,679,829.90, ±0.00 = 142.05 m above NHN (DHHN2016); address, parcels and cadastral district on the site</span></td></tr>
+        <tr><th scope="row" data-lang="de">Geschosse</th><th scope="row" data-lang="en">Storeys</th>
+          <td><span data-lang="de">UG (Tiefgarage), EG (Läden, Café, Durchfahrt), 1.–3. OG (Büros), Dach</span><span data-lang="en">basement (car park), ground floor (shops, café, passage), 1st–3rd floor (offices), roof</span></td></tr>
+        <tr><th scope="row" data-lang="de">Räume</th><th scope="row" data-lang="en">Rooms</th>
+          <td><span data-lang="de">106 Räume mit Raumkörper, Nutzungsart nach DIN 277 als Klassifikation, Mengen (<code>Qto_SpaceBaseQuantities</code>), <code>Pset_SpaceCommon</code>, Mieteinheit, Bodenbelag und Reinigungsturnus</span><span data-lang="en">106 rooms with a body, a DIN 277 use type as classification, quantities (<code>Qto_SpaceBaseQuantities</code>), <code>Pset_SpaceCommon</code>, rental unit, floor finish and cleaning interval</span></td></tr>
+        <tr><th scope="row" data-lang="de">Flächen</th><th scope="row" data-lang="en">Areas</th>
+          <td><span data-lang="de">Netto-Raumfläche 2.815,86 m², davon Nutzungsfläche NUF&nbsp;1–7 1.798,66 m² (Büro 742,71, Lager und Verkauf 570,80, Sonstiges 381,23, Küchen 103,92), Technik 109,52, Verkehr 907,68</span><span data-lang="en">net room area 2,815.86 m², of it usable area NUF&nbsp;1–7 1,798.66 m² (office 742.71, storage and sales 570.80, other 381.23, kitchens 103.92), technical 109.52, circulation 907.68</span></td></tr>
+        <tr><th scope="row" data-lang="de">Bauteile</th><th scope="row" data-lang="en">Elements</th>
+          <td><span data-lang="de">177 Wände, 28 Decken, 30 Stützen, 126 Fenster, 109 Türen in geschnittenen Öffnungen, 18 Treppenläufe, Geländer, Fassadenlisenen, Rolltor, Aufzug und Autoaufzug</span><span data-lang="en">177 walls, 28 slabs, 30 columns, 126 windows, 109 doors in cut openings, 18 stair flights, railings, facade fins, roller door, lift and car lift</span></td></tr>
+        <tr><th scope="row" data-lang="de">Ausstattung</th><th scope="row" data-lang="en">Equipment</th>
+          <td><span data-lang="de">217 Möbel, 31 Sanitärobjekte, 42 Heizkörper, 96 Melder und Sensoren, Verteiler, Feuerlöscher, Netzwerk, Lüftung, Hebeanlage – mit Wartungsmerkmalen (Beispielwerte)</span><span data-lang="en">217 pieces of furniture, 31 sanitary terminals, 42 radiators, 96 detectors and sensors, distribution boards, extinguishers, network, ventilation, lifting plant – with maintenance properties (sample values)</span></td></tr>
+        <tr><th scope="row" data-lang="de">Umgebung</th><th scope="row" data-lang="en">Surroundings</th>
+          <td><span data-lang="de">Gelände (DGM1), Straßen und Gehwege, Flurstücksgrenzen, 95 Nachbargebäude (LoD2), 7 Bäume</span><span data-lang="en">terrain (DGM1), streets and sidewalks, parcel boundaries, 95 neighbouring buildings (LoD2), 7 trees</span></td></tr>
+        <tr><th scope="row" data-lang="de">CAFM-Connect</th><th scope="row" data-lang="en">CAFM-Connect</th>
+          <td><span data-lang="de">Der Export (Knopf „CAFM-Connect exportieren“ oder <code>xeoifc cafm-connect</code>) übernimmt alle 106 Räume mit Nutzungsart und Fläche.</span><span data-lang="en">The export (button "Export CAFM-Connect" or <code>xeoifc cafm-connect</code>) carries all 106 rooms with their use type and area.</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 data-lang="de">Ansichten</h3>
+    <h3 data-lang="en">Views</h3>
+    <div class="pics">
+      <figure>
+        <img src="img/ansicht-strasse.jpg" width="973" height="760" loading="lazy" alt="Straßenansicht: Bandfassade mit Fensterbändern und Lisenen, Läden mit Vordach, Dach mit Treppenhauskopf">
+        <figcaption data-lang="de">Friedrich-Ebert-Straße: Bandfassade mit 25 Lisenen, Läden unter dem Vordach, rechts die Nachbarn aus LoD2.</figcaption>
+        <figcaption data-lang="en">Friedrich-Ebert-Straße: banded facade with 25 fins, shops under the canopy, the neighbours from LoD2 on the right.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ansicht-hof.jpg" width="973" height="860" loading="lazy" alt="Hofseite mit Lichthof, Glasdach, Treppenhauskopf, gerundetem Anbau und Flurstücksgrenze">
+        <figcaption data-lang="de">Hofseite: Lichthof im 3. OG, Treppenhauskopf, gerundeter Anbau, rote Linie = Flurstücksgrenze.</figcaption>
+        <figcaption data-lang="en">Yard side: light court on the 3rd floor, stair head, rounded annex, red line = parcel boundary.</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/umgebung.jpg" width="830" height="480" loading="lazy" alt="Der ganze Block mit Gelände, Straßen und Nachbargebäuden aus LoD2">
+        <figcaption data-lang="de">Der Block: Gelände aus DGM1, Straßen aus ALKIS, Nachbarn aus LoD2 – alles am richtigen Ort in UTM.</figcaption>
+        <figcaption data-lang="en">The block: terrain from DGM1, streets from ALKIS, neighbours from LoD2 – all in place in UTM.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ug-tiefgarage.jpg" width="933" height="830" loading="lazy" alt="Untergeschoss: Tiefgarage mit Stellplätzen, Autoaufzug, Technikräumen und Lager">
+        <figcaption data-lang="de">UG: Tiefgarage mit Autoaufzug, Stellplätzen, Technik- und Lagerräumen.</figcaption>
+        <figcaption data-lang="en">Basement: car park with a car lift, parking spaces, plant and storage rooms.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/eg-laeden.jpg" width="933" height="830" loading="lazy" alt="Erdgeschoss: Läden, Bäckerei-Café, Durchfahrt und Treppenhaus">
+        <figcaption data-lang="de">EG: Läden, Bäckerei mit Café, Durchfahrt zum Hof, Eingang zu den Büros.</figcaption>
+        <figcaption data-lang="en">Ground floor: shops, bakery with café, passage to the yard, entrance to the offices.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/og1-moebliert.jpg" width="933" height="830" loading="lazy" alt="1. Obergeschoss möbliert: Büros, Besprechung, Archiv, Teeküche, WC">
+        <figcaption data-lang="de">1. OG möbliert: Einzel- und Gruppenbüros, Besprechung, Archiv, Teeküche, WC.</figcaption>
+        <figcaption data-lang="en">1st floor furnished: single and team offices, meeting room, archive, kitchenette, WC.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/og1-raeume.jpg" width="933" height="830" loading="lazy" alt="1. Obergeschoss: Räume nach Nutzungsgruppe eingefärbt">
+        <figcaption data-lang="de">Dasselbe Geschoss als Räume: Farbe = Nutzungsgruppe nach DIN 277.</figcaption>
+        <figcaption data-lang="en">The same storey as rooms: colour = DIN 277 use group.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/og3-lichthof.jpg" width="933" height="830" loading="lazy" alt="3. Obergeschoss mit dem offenen Lichthof und dem Glasdach">
+        <figcaption data-lang="de">3. OG: Büros um den offenen Lichthof mit dem Glasdach darunter.</figcaption>
+        <figcaption data-lang="en">3rd floor: offices around the open light court with the glass roof below.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/app-raumbuch.jpg" width="1800" height="1075" loading="lazy" alt="xeo-fm mit dem Modell: Räume transparent, Flächenbilanz nach DIN 277 und Raumbuch">
+        <figcaption data-lang="de">In xeo-fm: Flächenbilanz nach DIN 277 und Raumbuch, alle Räume mit Nutzungsart aus der Klassifikation.</figcaption>
+        <figcaption data-lang="en">In xeo-fm: DIN 277 area summary and room book, every room with a use type from the classification.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="gemacht" data-lang="de">3. Wie es gemacht ist</h2>
+    <h2 data-lang="en">3. How it is made</h2>
+
+    <p data-lang="de">Zwei Dateien: <a href="prepare-data.py">prepare-data.py</a> holt die offenen Daten und schreibt sie als Datenblock ans Ende von <a href="wuppertal.js">wuppertal.js</a>; das Skript baut daraus mit der xeoIFC-Dokument-API das Modell. Die Auszüge unten sind gekürzt, die Dateien sind vollständig.</p>
+    <p data-lang="en">Two files: <a href="prepare-data.py">prepare-data.py</a> fetches the open data and writes it as a data block at the end of <a href="wuppertal.js">wuppertal.js</a>; the script builds the model from it with the xeoIFC document API. The excerpts below are shortened, the files are complete.</p>
+
+<pre><code>python prepare-data.py          # lädt ALKIS, LoD2, DGM1 (einmal, ~110 MB) / fetches them once
+xeoifc run wuppertal.js --root .  # schreibt / writes wuppertal.ifc</code></pre>
+
+    <p data-lang="de">Das Modell liegt in einem lokalen System – Ursprung an der Straßenecke laut ALKIS, x entlang der Fassade – und eine <code>IfcMapConversion</code> setzt es in UTM:</p>
+    <p data-lang="en">The model sits in a local frame – origin at the street corner from ALKIS, x along the facade – and an <code>IfcMapConversion</code> puts it into UTM:</p>
+<pre><code>const crs = await xeo.entity.create({ type: 'IfcProjectedCRS', attributes: { Name: 'EPSG:25832',
+  GeodeticDatum: 'ETRS89', VerticalDatum: 'DHHN2016 (Normalhöhennull)', MapProjection: 'UTM', MapZone: '32N', MapUnit: metre } });
+await xeo.entity.create({ type: 'IfcMapConversion', attributes: { SourceCRS: ctx, TargetCRS: crs.ref,
+  Eastings: 369980.1, Northings: 5679829.9, OrthogonalHeight: 142.05, XAxisAbscissa: -0.825242, XAxisOrdinate: -0.564779, Scale: 1.0 } });</code></pre>
+
+    <p data-lang="de">Ein Raum ist eine Funktion: Raumkörper, Nutzungsart nach DIN 277 als Klassifikation, Mengen und FM-Merkmale. Daran erkennt xeo-fm die Nutzungsart ohne Raten.</p>
+    <p data-lang="en">A room is one function: body, DIN 277 use type as classification, quantities and FM properties. That is how xeo-fm knows the use type without guessing.</p>
+<pre><code>async function room(st, k, no, name, din, poly, unit, floor = 'Teppich', height = clear(k)) {
+  const sp = await xeo.root.create({ type: 'IfcSpace', name: no, predefinedType: 'INTERNAL', attributes: { LongName: name } });
+  await xeo.aggregate.assign({ parent: st, children: [sp.ref] });
+  await xeo.geometry.add({ target: sp.ref, item: prism(poly, 0, height) });
+  await xeo.classification.assign({ targets: [sp.ref], system: DIN.ref, identification: din, name: DIN_NAMES[din] });
+  await xeo.qto.add({ name: 'Qto_SpaceBaseQuantities', targets: [sp.ref], quantities: { NetFloorArea: { area: a }, ... } });
+  await xeo.pset.add({ name: 'FM Raumdaten', targets: [sp.ref], properties: { Mieteinheit: unit, Bodenbelag: floor, ... } });
+}
+await room(st, k, `${f}.01`, 'Büro', '2.1', rect(0.3, 0.3, 4.96, 5.4), ue);   // je Obergeschoss / per upper floor</code></pre>
+
+    <p data-lang="de">Das Gelände ist ein Netz aus dem DGM1-Raster; Zellen unter dem Haus und unter den Straßenflurstücken bleiben frei, die Straßen liegen als eigene Flächen darin. Die Nachbarn kommen als Wand- und Dachnetze aus LoD2, benannt nach ihrer ALKIS-Adresse.</p>
+    <p data-lang="en">The terrain is a mesh from the DGM1 grid; cells under the building and under the street parcels are left out, the streets are surfaces of their own. The neighbours come as wall and roof meshes from LoD2, named by their ALKIS address.</p>
+<pre><code>await xeo.element.add({ type: 'IfcGeographicElement', predefinedType: 'TERRAIN', name: 'Gelände (DGM1 NRW)', container: SITE,
+  geometry: gridMesh((c) =&gt; !own.some((p) =&gt; inPoly(c, p)) &amp;&amp; !DATA.streets.some((s) =&gt; inPoly(c, s.ring)), -0.02),
+  psets: { Herkunft: { Quelle: 'DGM1 NRW, dl-de/zero-2.0', Raster: '2 m (aus 1 m)' } } });</code></pre>
+
+    <p data-lang="de">Am Ende prüft das Skript das Dokument und speichert es. Stabile GUIDs (<code>stableGuids</code>) halten die GlobalIds über Läufe hinweg gleich, sodass eine Änderung am Skript nur die geänderten Bauteile betrifft.</p>
+    <p data-lang="en">At the end the script validates the document and saves it. Stable GUIDs (<code>stableGuids</code>) keep the GlobalIds the same from run to run, so a change to the script only touches the elements it changes.</p>
+<pre><code>const check = await xeo.document.validate({ rules: ['schema', 'references', 'spatial', 'guid'] });
+await xeo.document.save({ path: 'wuppertal.ifc', overwrite: true });</code></pre>
+
+    <p data-lang="de">Dateien: <a href="wuppertal.ifc">wuppertal.ifc</a> (das Modell), <a href="wuppertal.js">wuppertal.js</a> (das Skript mit dem Datenblock), <a href="prepare-data.py">prepare-data.py</a> (Datenaufbereitung, nur Python-Standardbibliothek). Ähnlich gemacht: <a href="https://xeofoundry.github.io/xeoIFC/showcase/villa/">die Villa aus einem Bild</a> im xeoIFC-Showcase.</p>
+    <p data-lang="en">Files: <a href="wuppertal.ifc">wuppertal.ifc</a> (the model), <a href="wuppertal.js">wuppertal.js</a> (the script with the data block), <a href="prepare-data.py">prepare-data.py</a> (data preparation, Python standard library only). Made in a similar way: <a href="https://xeofoundry.github.io/xeoIFC/showcase/villa/">the villa from one picture</a> in the xeoIFC showcase.</p>
+
+    <h2 data-lang="de">Hinweise</h2>
+    <h2 data-lang="en">Notes</h2>
+    <ul data-lang="de">
+      <li>Geobasisdaten: © Geobasis NRW, <a href="https://www.govdata.de/dl-de/zero-2-0">dl-de/zero-2.0</a>.</li>
+      <li>Das Modell zeigt ein typisches Gebäude an dieser Adresse, nicht den tatsächlichen Bestand. Innenaufteilung, Nutzungen, Mieter und Ausstattung sind erfunden; Flächen gelten nur für dieses Beispiel.</li>
+      <li>Die Adresse ist die des CAFM RING e.V., wie in der Aufgabe genannt. Der Verein hat das Beispiel weder beauftragt noch geprüft; die Räume haben nichts mit seiner Geschäftsstelle zu tun.</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Base geodata: © Geobasis NRW, <a href="https://www.govdata.de/dl-de/zero-2-0">dl-de/zero-2.0</a>.</li>
+      <li>The model shows a typical building at this address, not the actual building. Layout, uses, tenants and fittings are made up; the areas hold for this example only.</li>
+      <li>The address is that of CAFM RING e.V., as named in the task. The association neither commissioned nor checked the example; the rooms have nothing to do with its office.</li>
+    </ul>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 XeoFoundry SA</span>
+      <a href="../../"><span data-lang="de">xeo-fm Startseite</span><span data-lang="en">xeo-fm home</span></a>
+      <a href="https://xeofoundry.com/imprint"><span data-lang="de">Impressum</span><span data-lang="en">Imprint</span></a>
+      <a href="https://xeofoundry.com/privacy"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
+      <a href="https://github.com/xeofoundry/xeo-fm">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

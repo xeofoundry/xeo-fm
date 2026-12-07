@@ -16,6 +16,7 @@ import { applyTexts, lang, number, setLang, t } from './i18n.js';
  */
 
 const SAMPLES = [
+  { key: 'wuppertal', url: '../showcase/wuppertal/wuppertal.ifc' },
   { key: 'fzk', url: 'https://raw.githubusercontent.com/ThatOpen/engine_web-ifc/main/tests/ifcfiles/public/AC20-FZK-Haus.ifc' },
   { key: 'duplex', url: 'https://xeofoundry.github.io/xeoIFC/Duplex.ifc' },
   { key: 'reference', url: 'https://raw.githubusercontent.com/CAFM-Connect/CAFM-Connect/master/Samples/Reference/Reference%20file%20CAFM-Connect.ifcxml' },
